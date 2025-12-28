@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌦️ TP.HCM Thời Tiết & Giá Vàng Bạc</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📍 TP.HCM - Thời Tiết & Giá Vàng Bạc</h1>
+            <p class="subtitle">Cập nhật thực tế mỗi giờ</p>
+            <div class="current-time" id="current-time"></div>
+        </header>
+
+        <main>
+            <!-- Weather Section -->
+            <section class="section weather-section">
+                <h2>🌤️ Thời Tiết Hiện Tại</h2>
+                <div class="weather-cards" id="weather-cards">
+                    <div class="skeleton-card">Loading...</div>
+                </div>
+            </section>
+
+            <!-- Prices Section -->
+            <section class="section prices-section">
+                <h2>💰 Giá Vàng & Bạc</h2>
+                <div class="price-grid">
+                    <div class="price-card gold-card">
+                        <h3>💛 Vàng 9999</h3>
+                        <div class="price-display">
+                            <div class="price-value" id="gold-price">--</div>
+                            <div class="price-unit">VND/gram</div>
+                        </div>
+                        <div class="price-change" id="gold-change">--</div>
+                        <div class="update-time" id="gold-time">--</div>
+                    </div>
+
+                    <div class="price-card silver-card">
+                        <h3>🤍 Bạc</h3>
+                        <div class="price-display">
+                            <div class="price-value" id="silver-price">--</div>
+                            <div class="price-unit">VND/gram</div>
+                        </div>
+                        <div class="price-change" id="silver-change">--</div>
+                        <div class="update-time" id="silver-time">--</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7-Day Forecast -->
+            <section class="section forecast-section">
+                <h2>📅 Dự Báo 7 Ngày</h2>
+                <div class="forecast-grid" id="forecast-grid">
+                    <div class="skeleton-card">Loading...</div>
+                </div>
+            </section>
+
+            <!-- Controls -->
+            <section class="section controls-section">
+                <button id="refresh-btn" class="btn-primary">🔄 Cập Nhật Ngay</button>
+                <button id="theme-btn" class="btn-secondary">🌙 Dark Mode</button>
+            </section>
+        </main>
+
+        <footer>
+            <p>🔄 Tự động cập nhật mỗi <span id="update-interval">60</span> phút</p>
+            <p>Lần cập nhật cuối: <span id="last-update">--</span></p>
+            <p style="font-size: 0.9em; opacity: 0.7;">
+                Dữ liệu từ OpenWeatherMap & API Giá Vàng
+            </p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

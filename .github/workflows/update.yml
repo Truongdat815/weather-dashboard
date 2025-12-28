@@ -1,0 +1,25 @@
+name: Auto-Update Weather Data
+
+on:
+  schedule:
+    # Run every hour
+    - cron: '0 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+      
+      - name: Update timestamp
+        run: |
+          echo "Updated at $(date)" > .last-update
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add .last-update
+          git commit -m "Auto-update: $(date)" || echo "No changes"
+          git push || echo "Push failed (no changes)"
